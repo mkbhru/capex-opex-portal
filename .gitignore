@@ -37,5 +37,7 @@ yarn-error.log*
 .vercel
 
 # typescript
+.claude
+CLAUDE.md
 *.tsbuildinfo
 next-env.d.ts
