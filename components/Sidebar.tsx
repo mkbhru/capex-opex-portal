@@ -36,8 +36,8 @@ export default function Sidebar({ isOpen }: SidebarProps) {
 
   return (
     <aside
-      className={`fixed left-0 top-16 bottom-0 w-64 bg-slate-50 border-r border-slate-200 shadow-sm transition-transform duration-300 ${
-        isOpen ? "translate-x-0" : "-translate-x-full"
+      className={`fixed left-0 top-16 bottom-0 bg-slate-50 border-r border-slate-200 shadow-sm transition-all duration-300 ${
+        isOpen ? "w-64" : "w-20"
       }`}
     >
       <nav className="p-4">
@@ -50,14 +50,21 @@ export default function Sidebar({ isOpen }: SidebarProps) {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  title={!isOpen ? item.name : undefined}
                   className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                     isActive
                       ? "bg-slate-700 text-white"
                       : "text-slate-700 hover:bg-slate-200"
-                  }`}
+                  } ${!isOpen ? "justify-center" : ""}`}
                 >
-                  <Icon className="w-5 h-5" />
-                  <span className="font-medium text-sm">{item.name}</span>
+                  <Icon className="w-5 h-5 shrink-0" />
+                  <span
+                    className={`font-medium text-sm whitespace-nowrap transition-all duration-300 ${
+                      isOpen ? "opacity-100 w-auto" : "opacity-0 w-0 overflow-hidden"
+                    }`}
+                  >
+                    {item.name}
+                  </span>
                 </Link>
               </li>
             );

@@ -17,11 +17,11 @@ export default function LayoutWrapper({
 
   return (
     <>
-      <Navbar toggleSidebar={toggleSidebar} />
+      <Navbar toggleSidebar={toggleSidebar} sidebarOpen={sidebarOpen} />
       <Sidebar isOpen={sidebarOpen} />
       <main
         className={`mt-16 min-h-screen bg-white transition-all duration-300 ${
-          sidebarOpen ? "ml-64" : "ml-0"
+          sidebarOpen ? "ml-64" : "ml-20"
         }`}
       >
         {children}
