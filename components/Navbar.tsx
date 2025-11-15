@@ -34,6 +34,7 @@ export default function Navbar({ toggleSidebar, sidebarOpen }: NavbarProps) {
                 }`}
               />
             </div>
+            
           </button>
           <h1 className="text-xl font-semibold text-white">
             Capex/Opex Management Portal
