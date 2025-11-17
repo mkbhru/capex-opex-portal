@@ -1,0 +1,166 @@
+"use client";
+
+import { Bot, Sparkles, Database, Shield, Zap, Brain } from "lucide-react";
+
+export default function AboutPage() {
+  return (
+    <div className="container mx-auto px-4 py-8 max-w-5xl">
+      {/* Header */}
+      <div className="text-center mb-12">
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="bg-blue-600 p-3 rounded-xl">
+            <Bot className="w-10 h-10 text-white" />
+          </div>
+          <h1 className="text-4xl font-bold text-gray-900">MECGPT</h1>
+        </div>
+        <p className="text-xl text-gray-600 mb-2">
+          Powered by RAI Architecture
+        </p>
+        <p className="text-lg text-gray-500">
+          Retrieval-Augmented Intelligence for Next-Generation Chatbots
+        </p>
+      </div>
+
+      {/* What is MECGPT */}
+      <div className="bg-white border border-gray-200 rounded-lg p-8 mb-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">What is MECGPT?</h2>
+        <p className="text-gray-700 leading-relaxed mb-4">
+          MECGPT is an advanced chatbot platform that leverages cutting-edge AI technology
+          to create intelligent, context-aware conversational agents. Built on a foundation
+          of Retrieval-Augmented Intelligence (RAI), MECGPT combines the power of large
+          language models with domain-specific knowledge retrieval to deliver accurate,
+          reliable, and contextually relevant responses.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          Whether you're building customer support bots, knowledge assistants, or
+          specialized AI agents, MECGPT provides the infrastructure and intelligence
+          you need to create powerful conversational experiences.
+        </p>
+      </div>
+
+      {/* RAI Architecture */}
+      <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-8 mb-8">
+        <div className="flex items-center gap-2 mb-4">
+          <Brain className="w-6 h-6 text-blue-600" />
+          <h2 className="text-2xl font-bold text-gray-900">RAI Architecture</h2>
+        </div>
+        <p className="text-gray-700 leading-relaxed mb-6">
+          Retrieval-Augmented Intelligence (RAI) is the core technology behind MECGPT.
+          Unlike traditional chatbots that rely solely on pre-trained knowledge, RAI
+          combines real-time information retrieval with advanced AI reasoning to provide
+          more accurate and up-to-date responses.
+        </p>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="bg-white p-6 rounded-lg border border-blue-100">
+            <Database className="w-8 h-8 text-blue-600 mb-3" />
+            <h3 className="font-semibold text-gray-900 mb-2">Vector Database</h3>
+            <p className="text-sm text-gray-600">
+              Documents are embedded into high-dimensional vectors using Google's Gemini API,
+              enabling semantic similarity search.
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg border border-blue-100">
+            <Zap className="w-8 h-8 text-blue-600 mb-3" />
+            <h3 className="font-semibold text-gray-900 mb-2">Smart Retrieval</h3>
+            <p className="text-sm text-gray-600">
+              Queries are matched against your document knowledge base using pgvector
+              cosine similarity for lightning-fast retrieval.
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg border border-blue-100">
+            <Sparkles className="w-8 h-8 text-blue-600 mb-3" />
+            <h3 className="font-semibold text-gray-900 mb-2">AI Generation</h3>
+            <p className="text-sm text-gray-600">
+              Retrieved context is fed to Gemini 2.5 Flash to generate accurate,
+              contextually relevant responses.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Key Features */}
+      <div className="bg-white border border-gray-200 rounded-lg p-8 mb-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Key Features</h2>
+        <div className="space-y-4">
+          <div className="flex gap-4">
+            <div className="flex-shrink-0">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Shield className="w-5 h-5 text-blue-600" />
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-1">Secure & Private</h3>
+              <p className="text-gray-600">
+                Your documents and conversations are stored securely with user-level
+                isolation and JWT-based authentication.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="flex-shrink-0">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Bot className="w-5 h-5 text-blue-600" />
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-1">PDF Document Processing</h3>
+              <p className="text-gray-600">
+                Upload PDF documents and MECGPT automatically extracts, chunks, and
+                indexes content for semantic search.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="flex-shrink-0">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-blue-600" />
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-1">Powered by Google Gemini</h3>
+              <p className="text-gray-600">
+                Leverages Gemini's text-embedding-004 for embeddings and Gemini 2.5 Flash
+                for intelligent response generation.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="flex-shrink-0">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <Zap className="w-5 h-5 text-blue-600" />
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-1">API-First Design</h3>
+              <p className="text-gray-600">
+                Each chatbot gets its own API key for easy integration into your
+                applications, websites, or services.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      {/* Footer CTA */}
+      <div className="text-center mt-12 p-8 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg text-white">
+        <h2 className="text-2xl font-bold mb-3">Ready to Get Started?</h2>
+        <p className="mb-6 text-blue-100">
+          Create your first MECGPT-powered chatbot and experience the power of RAI architecture
+        </p>
+        <button
+          onClick={() => window.location.href = "/chatbots/create"}
+          className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-3 rounded-lg font-semibold transition-colors"
+        >
+          Create Chatbot
+        </button>
+      </div>
+    </div>
+  );
+}

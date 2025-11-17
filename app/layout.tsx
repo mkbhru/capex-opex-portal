@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Capex/Opex Management Portal",
-  description: "Professional portal for managing Capex and Opex expenditures",
+  title: "Chatbot Builder - AI-Powered Chatbots",
+  description: "Create and manage AI-powered chatbots with PDF knowledge base using Gemini AI",
 };
 
 export default function RootLayout({

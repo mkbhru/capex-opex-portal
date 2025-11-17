@@ -6,35 +6,27 @@ import { useAuth } from "@/contexts/AuthContext";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  requireAdmin?: boolean;
 }
 
-export default function ProtectedRoute({
-  children,
-  requireAdmin = false,
-}: ProtectedRouteProps) {
-  const { user, loading, isAdmin } = useAuth();
+export default function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const { user, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!loading) {
-      if (!user) {
-        router.push("/login");
-      } else if (requireAdmin && !isAdmin) {
-        router.push("/");
-      }
+    if (!loading && !user) {
+      router.push("/login");
     }
-  }, [user, loading, isAdmin, requireAdmin, router]);
+  }, [user, loading, router]);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="text-slate-600">Loading...</div>
+        <div className="text-gray-600">Loading...</div>
       </div>
     );
   }
 
-  if (!user || (requireAdmin && !isAdmin)) {
+  if (!user) {
     return null;
   }
 
