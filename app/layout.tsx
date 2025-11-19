@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chatbot Builder - AI-Powered Chatbots",
-  description: "Create and manage AI-powered chatbots with PDF knowledge base using Gemini AI",
+  title: "MECGPT",
+  description: "Create and manage MECGPT-powered chatbots with documents knowledge base",
 };
 
 export default function RootLayout({

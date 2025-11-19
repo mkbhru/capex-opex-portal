@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import Navbar from "./Navbar";
 import ProtectedRoute from "./ProtectedRoute";
+import AskMECGPT from "./AskMECGPT";
 
 export default function LayoutWrapper({
   children,
@@ -34,6 +35,7 @@ export default function LayoutWrapper({
       <main className="pt-16 min-h-screen bg-gray-50">
         {children}
       </main>
+      <AskMECGPT />
     </ProtectedRoute>
   );
 }
