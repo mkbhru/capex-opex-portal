@@ -14,13 +14,27 @@ export default function LayoutWrapper({
   const pathname = usePathname();
   const { loading } = useAuth();
   const isLoginPage = pathname === "/login";
+  const isAboutPage = pathname === "/about";
 
-  // Don't show navbar on login page
+  // Public pages (login, about) - no navbar, no protection
   if (isLoginPage) {
     return <>{children}</>;
   }
 
-  // Show loading state
+  // About page - show navbar but no protection
+  if (isAboutPage) {
+    return (
+      <>
+        <Navbar />
+        <main className="pt-16 min-h-screen bg-gray-50">
+          {children}
+        </main>
+        <AskMECGPT />
+      </>
+    );
+  }
+
+  // Show loading state for protected pages
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -29,6 +43,7 @@ export default function LayoutWrapper({
     );
   }
 
+  // Protected pages - require authentication
   return (
     <ProtectedRoute>
       <Navbar />

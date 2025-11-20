@@ -49,7 +49,7 @@ export default function Navbar() {
 
           {/* Right - User Menu */}
           <div className="flex items-center gap-4">
-            {user && (
+            {user ? (
               <div className="relative">
                 <button
                   type="button"
@@ -83,6 +83,14 @@ export default function Navbar() {
                   </div>
                 )}
               </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => router.push("/login")}
+                className="bg-white text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+              >
+                Sign In
+              </button>
             )}
           </div>
         </div>

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
+import { Info } from "lucide-react";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -28,7 +30,16 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
-      <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-xl shadow-lg">
+      <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-xl shadow-lg relative">
+        {/* About Link - Top Right */}
+        <Link
+          href="/about"
+          className="absolute top-4 right-4 flex items-center gap-1 text-blue-600 hover:text-blue-700 text-sm font-medium transition-colors"
+        >
+          <Info className="w-4 h-4" />
+          About
+        </Link>
+
         <div>
           <div className="flex items-center justify-center gap-3 mb-4">
             <img
@@ -100,7 +111,16 @@ export default function LoginPage() {
           </div>
         </form>
 
-        
+        {/* Learn More Link */}
+        <div className="text-center">
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors"
+          >
+            <Info className="w-4 h-4" />
+            Learn more about MECGPT and RAI+RAG Architecture
+          </Link>
+        </div>
       </div>
     </div>
   );
