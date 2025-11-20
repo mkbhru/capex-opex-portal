@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Bot, Info } from "lucide-react";
+import { LogOut, Info } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -17,17 +17,21 @@ export default function Navbar() {
           {/* Left - Logo */}
           <div
             onClick={() => router.push("/")}
-            className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+            className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity"
           >
             <div className="bg-white p-2 rounded-lg">
-              <Bot className="w-6 h-6 text-blue-600" />
+              <img
+                src="/mecon.png"
+                alt="MECON Limited"
+                className="w-8 h-8 object-contain"
+              />
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold text-white">
                 MECGPT
               </span>
               <span className="text-xs text-blue-100">
-                RAI Architecture
+                by MECON Limited
               </span>
             </div>
           </div>

@@ -55,7 +55,7 @@ export default function CreateChatbotPage() {
         Create New Chatbot
       </h1>
       <p className="text-gray-600 mb-2">
-        Set up your MECGPT-powered chatbot with RAI architecture
+        Set up your MECGPT chatbot - A RAI solution by MECON Limited
       </p>
       <p className="text-sm text-blue-600 mb-8">
         Configure AI parameters and upload documents for intelligent retrieval

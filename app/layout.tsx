@@ -15,8 +15,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MECGPT",
-  description: "Create and manage MECGPT-powered chatbots with documents knowledge base",
+  title: "MECGPT by MECON Limited",
+  description: "Create and manage MECGPT chatbots - A RAI solution by MECON Limited for intelligent document-based knowledge retrieval",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({

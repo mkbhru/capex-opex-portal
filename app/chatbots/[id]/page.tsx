@@ -204,13 +204,13 @@ export default function ChatbotDetailPage() {
             <div className="flex items-center gap-3 mb-2">
               <h1 className="text-3xl font-bold text-gray-900">{chatbot.name}</h1>
               <span className="px-3 py-1 bg-blue-600 text-white text-xs font-semibold rounded-full">
-                MECGPT Powered
+                MECGPT by MECON Limited
               </span>
             </div>
             {chatbot.description && (
               <p className="text-gray-600 mt-2">{chatbot.description}</p>
             )}
-            <p className="text-sm text-blue-600 mt-1">RAI Architecture • Retrieval-Augmented Intelligence</p>
+            <p className="text-sm text-blue-600 mt-1">RAI Solution • Retrieval-Augmented Intelligence</p>
           </div>
         </div>
       </div>

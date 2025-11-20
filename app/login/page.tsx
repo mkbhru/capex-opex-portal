@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
-import { Bot } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -32,12 +31,14 @@ export default function LoginPage() {
       <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-xl shadow-lg">
         <div>
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="bg-blue-600 p-3 rounded-xl">
-              <Bot className="w-8 h-8 text-white" />
-            </div>
+            <img
+              src="/mecon.png"
+              alt="MECON Limited"
+              className="w-16 h-16 rounded-xl object-contain"
+            />
             <div className="text-center">
               <h2 className="text-3xl font-bold text-gray-900">MECGPT</h2>
-              <p className="text-xs text-blue-600 font-medium">RAI Architecture</p>
+              <p className="text-xs text-blue-600 font-medium">by MECON Limited</p>
             </div>
           </div>
           <p className="mt-2 text-center text-sm text-gray-600">

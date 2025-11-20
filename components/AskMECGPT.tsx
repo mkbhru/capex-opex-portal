@@ -15,7 +15,7 @@ const MECGPT_RESPONSES = {
     "Greetings! I'm askMECGPT, ready to answer your questions about MECGPT and this website.",
   ],
 
-  whatIsMECGPT: `MECGPT is a next-generation chatbot builder platform powered by RAI (Retrieval-Augmented Intelligence) architecture. It enables you to create intelligent chatbots that leverage document-based knowledge retrieval combined with Google's Gemini AI for accurate, context-aware responses.
+  whatIsMECGPT: `MECGPT is a next-generation chatbot builder platform developed by MECON Limited, powered by RAI (Retrieval-Augmented Intelligence) architecture. It enables you to create intelligent chatbots that leverage document-based knowledge retrieval combined with Google's Gemini AI for accurate, context-aware responses.
 
 Key features:
 • Upload PDF documents to build knowledge bases
@@ -98,7 +98,7 @@ export default function AskMECGPT() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hi! I'm askMECGPT, your guide to MECGPT. Ask me anything about MECGPT, RAI architecture, or how to use this platform!",
+      content: "Hi! I'm askMECGPT, your guide to MECGPT by MECON Limited. Ask me anything about MECGPT, RAI architecture, or how to use this platform!",
     },
   ]);
   const [inputMessage, setInputMessage] = useState("");
@@ -225,7 +225,7 @@ export default function AskMECGPT() {
           </div>
           <div>
             <h3 className="font-semibold text-sm">askMECGPT</h3>
-            <p className="text-xs text-blue-100">RAI Assistant</p>
+            <p className="text-xs text-blue-100">MECON Limited</p>
           </div>
         </div>
         <div className="flex items-center gap-2">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, Sparkles, Database, Shield, Zap, Brain } from "lucide-react";
+import { Sparkles, Database, Shield, Zap, Brain, Bot } from "lucide-react";
 
 export default function AboutPage() {
   return (
@@ -8,13 +8,15 @@ export default function AboutPage() {
       {/* Header */}
       <div className="text-center mb-12">
         <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="bg-blue-600 p-3 rounded-xl">
-            <Bot className="w-10 h-10 text-white" />
-          </div>
+          <img
+            src="/mecon.png"
+            alt="MECON Limited"
+            className="w-16 h-16 rounded-xl object-contain"
+          />
           <h1 className="text-4xl font-bold text-gray-900">MECGPT</h1>
         </div>
         <p className="text-xl text-gray-600 mb-2">
-          Powered by RAI Architecture
+          A RAI Solution by MECON Limited
         </p>
         <p className="text-lg text-gray-500">
           Retrieval-Augmented Intelligence for Next-Generation Chatbots
@@ -25,16 +27,16 @@ export default function AboutPage() {
       <div className="bg-white border border-gray-200 rounded-lg p-8 mb-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">What is MECGPT?</h2>
         <p className="text-gray-700 leading-relaxed mb-4">
-          MECGPT is an advanced chatbot platform that leverages cutting-edge AI technology
-          to create intelligent, context-aware conversational agents. Built on a foundation
-          of Retrieval-Augmented Intelligence (RAI), MECGPT combines the power of large
-          language models with domain-specific knowledge retrieval to deliver accurate,
-          reliable, and contextually relevant responses.
+          MECGPT is an advanced chatbot platform developed by MECON Limited that leverages
+          cutting-edge AI technology to create intelligent, context-aware conversational agents.
+          Built on a foundation of Retrieval-Augmented Intelligence (RAI), MECGPT combines the
+          power of large language models with domain-specific knowledge retrieval to deliver
+          accurate, reliable, and contextually relevant responses.
         </p>
         <p className="text-gray-700 leading-relaxed">
           Whether you're building customer support bots, knowledge assistants, or
-          specialized AI agents, MECGPT provides the infrastructure and intelligence
-          you need to create powerful conversational experiences.
+          specialized AI agents, MECGPT by MECON Limited provides the infrastructure and
+          intelligence you need to create powerful conversational experiences.
         </p>
       </div>
 
@@ -152,7 +154,7 @@ export default function AboutPage() {
       <div className="text-center mt-12 p-8 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg text-white">
         <h2 className="text-2xl font-bold mb-3">Ready to Get Started?</h2>
         <p className="mb-6 text-blue-100">
-          Create your first MECGPT-powered chatbot and experience the power of RAI architecture
+          Create your first MECGPT chatbot and experience the power of RAI architecture by MECON Limited
         </p>
         <button
           onClick={() => window.location.href = "/chatbots/create"}

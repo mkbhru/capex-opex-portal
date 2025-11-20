@@ -57,7 +57,7 @@ export default function Home() {
         <div>
           <h1 className="text-3xl font-bold text-gray-900">My Chatbots</h1>
           <p className="text-gray-600 mt-2">
-            Create and manage your MECGPT-powered RAI chatbots
+            Create and manage your MECGPT chatbots - A RAI solution by MECON Limited
           </p>
         </div>
         <button
@@ -76,7 +76,7 @@ export default function Home() {
             No chatbots yet
           </h3>
           <p className="text-gray-600 mb-6">
-            Get started by creating your first MECGPT-powered chatbot with RAI architecture
+            Get started by creating your first MECGPT chatbot - A RAI solution by MECON Limited
           </p>
           <button
             onClick={() => router.push("/chatbots/create")}
