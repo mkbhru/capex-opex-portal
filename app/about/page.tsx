@@ -19,7 +19,7 @@ export default function AboutPage() {
           A RAI Solution by MECON Limited
         </p>
         <p className="text-lg text-gray-500">
-          Retrieval-Augmented Intelligence for Next-Generation Chatbots
+          Retrieval-Augmented Intelligence for Next-Generation Systems
         </p>
       </div>
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
             <Sparkles className="w-8 h-8 text-blue-600 mb-3" />
             <h3 className="font-semibold text-gray-900 mb-2">AI Generation</h3>
             <p className="text-sm text-gray-600">
-              Retrieved context is fed to Gemini 2.5 Flash to generate accurate,
+              Retrieved context is fed to Private LLM(llama 3.1) Flash to generate accurate,
               contextually relevant responses.
             </p>
           </div>
@@ -244,19 +244,19 @@ export default function AboutPage() {
             <ul className="space-y-2 text-sm text-gray-700">
               <li className="flex gap-2">
                 <span className="text-blue-600 flex-shrink-0">•</span>
-                <span><strong>Ethical AI:</strong> Ensures fairness, transparency, and accountability in all AI operations</span>
+                <span><strong>Ethical AI:</strong> Ensures fairness, transparency, and accountability in all AI operations by continuous monitoring and human-centric accountability</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-blue-600 flex-shrink-0">•</span>
-                <span><strong>Data Privacy:</strong> Protects sensitive information with secure data handling</span>
+                <span><strong>Data Privacy:</strong> All of the organization data is completely secured in the in-house database of choice</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-blue-600 flex-shrink-0">•</span>
-                <span><strong>Bias Mitigation:</strong> Continuously monitors and reduces algorithmic bias</span>
+                <span><strong>Bias Mitigation:</strong> Continuous monitoring and retraining by reinforcement learning reduces algorithmic bias</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-blue-600 flex-shrink-0">•</span>
-                <span><strong>Explainability:</strong> Provides clear reasoning for AI-generated responses</span>
+                <span><strong>Explainability:</strong> Provides clear reasoning for AI-generated responses using tools prometheus and jaeger</span>
               </li>
             </ul>
           </div>
@@ -290,22 +290,22 @@ export default function AboutPage() {
 
         {/* Key Benefits */}
         <div className="mt-6 bg-blue-600 text-white rounded-lg p-6">
-          <h3 className="text-lg font-semibold mb-3 text-center">Why RAI + RAG?</h3>
+          <h3 className="text-lg font-semibold mb-3 text-center">core driver - RAI + RAG</h3>
           <div className="grid md:grid-cols-3 gap-4 text-sm">
             <div className="text-center">
               <div className="text-2xl font-bold mb-1">🎯</div>
               <p className="font-semibold mb-1">Accuracy</p>
-              <p className="text-blue-100">Responses grounded in your specific documents</p>
+              <p className="text-blue-100">Responses strictly based and refrenced from specific domain documents</p>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold mb-1">🛡️</div>
               <p className="font-semibold mb-1">Trust</p>
-              <p className="text-blue-100">Ethical AI practices ensure reliable outputs</p>
+              <p className="text-blue-100">The responsible MECGPT architecture ensure enhanced security considering vulnerable edge-cases</p>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold mb-1">⚡</div>
               <p className="font-semibold mb-1">Performance</p>
-              <p className="text-blue-100">Fast semantic search with optimized retrieval</p>
+              <p className="text-blue-100">Fast semantic search with optimized retrieval from VECTOR DB(pgvector)</p>
             </div>
           </div>
         </div>
@@ -321,7 +321,7 @@ export default function AboutPage() {
           onClick={() => window.location.href = "/chatbots/create"}
           className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-3 rounded-lg font-semibold transition-colors"
         >
-          Create Chatbot
+          Create Respnsible AI APIs
         </button>
       </div>
     </div>
