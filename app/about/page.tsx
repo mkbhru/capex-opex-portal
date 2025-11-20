@@ -149,7 +149,168 @@ export default function AboutPage() {
         </div>
       </div>
 
-      
+      {/* Demo Videos */}
+      <div className="mt-12">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Demo Videos</h2>
+        <p className="text-center text-gray-600 mb-8">
+          Watch MECGPT in action with these demonstration videos
+        </p>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Demo 1 */}
+          <div className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <video
+              controls
+              className="w-full aspect-video bg-gray-900"
+              preload="metadata"
+            >
+              <source src="/demo-videos/demo1-intelligent-document-querying-system.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div className="p-4">
+              <h3 className="font-semibold text-gray-900 mb-2">Intelligent Document Querying System</h3>
+              <p className="text-sm text-gray-600">
+                Demonstration of MECGPT&apos;s intelligent document querying capabilities
+              </p>
+            </div>
+          </div>
+
+          {/* Demo 2 */}
+          <div className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <video
+              controls
+              className="w-full aspect-video bg-gray-900"
+              preload="metadata"
+            >
+              <source src="/demo-videos/demo2-capex-opex-mgt-portal.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div className="p-4">
+              <h3 className="font-semibold text-gray-900 mb-2">Capex/Opex Management Portal</h3>
+              <p className="text-sm text-gray-600">
+                Managing capital and operational expenditure with MECGPT
+              </p>
+            </div>
+          </div>
+
+          {/* Demo 3 */}
+          <div className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            <video
+              controls
+              className="w-full aspect-video bg-gray-900"
+              preload="metadata"
+            >
+              <source src="/demo-videos/demo3-askPDP-using-MECGPT-responsibleAI-RAG-architecture.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div className="p-4">
+              <h3 className="font-semibold text-gray-900 mb-2">AskPDP with MECGPT RAI+RAG</h3>
+              <p className="text-sm text-gray-600">
+                Using MECGPT&apos;s Responsible AI and RAG architecture to query PDP documents
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Core Architecture Section */}
+      <div className="mt-12 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4 text-center">
+          Core Architecture: Responsible AI + RAG
+        </h2>
+        <p className="text-center text-gray-700 mb-8 max-w-3xl mx-auto">
+          MECGPT is built on a powerful combination of <strong>Responsible AI (RAI)</strong> principles
+          and <strong>Retrieval-Augmented Generation (RAG)</strong> architecture. This unique approach ensures
+          accurate, ethical, and contextually relevant responses while maintaining transparency and accountability.
+        </p>
+
+        {/* Architecture Diagram */}
+        <div className="bg-white rounded-lg p-6 shadow-sm mb-6">
+          <img
+            src="/architecture/mecgpt-architecture-latest.png"
+            alt="MECGPT Architecture - Responsible AI + RAG"
+            className="w-full h-auto rounded-lg"
+          />
+        </div>
+
+        {/* Architecture Explanation */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* Responsible AI */}
+          <div className="bg-white p-6 rounded-lg shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+              <Shield className="w-5 h-5 text-blue-600" />
+              Responsible AI (RAI)
+            </h3>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>Ethical AI:</strong> Ensures fairness, transparency, and accountability in all AI operations</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>Data Privacy:</strong> Protects sensitive information with secure data handling</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>Bias Mitigation:</strong> Continuously monitors and reduces algorithmic bias</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>Explainability:</strong> Provides clear reasoning for AI-generated responses</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* RAG Architecture */}
+          <div className="bg-white p-6 rounded-lg shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+              <Database className="w-5 h-5 text-blue-600" />
+              RAG Architecture
+            </h3>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>Vector Database:</strong> Stores document embeddings using pgvector for semantic search</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>Smart Retrieval:</strong> Finds most relevant document chunks using cosine similarity</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>Context Enhancement:</strong> Augments queries with retrieved knowledge</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-blue-600 flex-shrink-0">•</span>
+                <span><strong>AI Generation:</strong> Uses Google Gemini 2.5 Flash for accurate responses</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Key Benefits */}
+        <div className="mt-6 bg-blue-600 text-white rounded-lg p-6">
+          <h3 className="text-lg font-semibold mb-3 text-center">Why RAI + RAG?</h3>
+          <div className="grid md:grid-cols-3 gap-4 text-sm">
+            <div className="text-center">
+              <div className="text-2xl font-bold mb-1">🎯</div>
+              <p className="font-semibold mb-1">Accuracy</p>
+              <p className="text-blue-100">Responses grounded in your specific documents</p>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold mb-1">🛡️</div>
+              <p className="font-semibold mb-1">Trust</p>
+              <p className="text-blue-100">Ethical AI practices ensure reliable outputs</p>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-bold mb-1">⚡</div>
+              <p className="font-semibold mb-1">Performance</p>
+              <p className="text-blue-100">Fast semantic search with optimized retrieval</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Footer CTA */}
       <div className="text-center mt-12 p-8 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg text-white">
         <h2 className="text-2xl font-bold mb-3">Ready to Get Started?</h2>
