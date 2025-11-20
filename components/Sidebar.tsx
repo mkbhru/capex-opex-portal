@@ -2,39 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, DollarSign, Brain, Home, Users } from "lucide-react";
-import { useAuth } from "@/contexts/AuthContext";
+import { FileText, DollarSign, Brain, Home } from "lucide-react";
 
 const menuItems = [
   {
     name: "Dashboard",
     href: "/",
     icon: Home,
-    adminOnly: false,
   },
   {
     name: "SOP Guidelines",
     href: "/sop-guidelines",
     icon: FileText,
-    adminOnly: false,
   },
   {
     name: "Capex/Opex Expenditure",
     href: "/expenditure",
     icon: DollarSign,
-    adminOnly: false,
   },
   {
     name: "AI TAR Evaluation",
     href: "/ai-tar-evaluation",
     icon: Brain,
-    adminOnly: false,
-  },
-  {
-    name: "Manage Users",
-    href: "/admin/users",
-    icon: Users,
-    adminOnly: true,
   },
 ];
 
@@ -44,7 +33,6 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen }: SidebarProps) {
   const pathname = usePathname();
-  const { isAdmin } = useAuth();
 
   return (
     <aside
@@ -54,9 +42,7 @@ export default function Sidebar({ isOpen }: SidebarProps) {
     >
       <nav className="p-4">
         <ul className="space-y-2">
-          {menuItems
-            .filter((item) => !item.adminOnly || isAdmin)
-            .map((item) => {
+          {menuItems.map((item) => {
               const Icon = item.icon;
               const isActive = pathname === item.href;
 

@@ -18,6 +18,45 @@ import {
   Eye,
 } from "lucide-react";
 
+// Simple markdown-like formatting component
+function FormattedMessage({ content }: { content: string }) {
+  // Helper function to parse bold text **text**
+  const parseBold = (text: string) => {
+    const parts = text.split(/(\*\*.*?\*\*)/);
+    return parts.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong>;
+      }
+      return <span key={i}>{part}</span>;
+    });
+  };
+
+  const formatText = (text: string) => {
+    const lines = text.split('\n');
+    return lines.map((line, idx) => {
+      // Handle bullet points with * or -
+      if (line.trim().startsWith('*') || line.trim().startsWith('-')) {
+        const bulletContent = line.trim().substring(1).trim();
+        return (
+          <div key={idx} className="flex gap-2 ml-4 mb-1">
+            <span className="text-blue-600 flex-shrink-0">•</span>
+            <span className="flex-1">{parseBold(bulletContent)}</span>
+          </div>
+        );
+      }
+
+      // Handle regular lines with bold text
+      return line.trim() ? (
+        <div key={idx} className="mb-1">{parseBold(line)}</div>
+      ) : (
+        <div key={idx} className="mb-1">&nbsp;</div>
+      );
+    });
+  };
+
+  return <div className="text-sm">{formatText(content)}</div>;
+}
+
 export default function ChatbotDetailPage() {
   const router = useRouter();
   const params = useParams();
@@ -204,7 +243,7 @@ export default function ChatbotDetailPage() {
             <div className="flex items-center gap-3 mb-2">
               <h1 className="text-3xl font-bold text-gray-900">{chatbot.name}</h1>
               <span className="px-3 py-1 bg-blue-600 text-white text-xs font-semibold rounded-full">
-                MECGPT by MECON Limited
+                powered by MECGPT
               </span>
             </div>
             {chatbot.description && (
@@ -394,7 +433,11 @@ export default function ChatbotDetailPage() {
                         : "bg-gray-100 text-gray-900"
                     }`}
                   >
-                    <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                    {msg.role === "user" ? (
+                      <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                    ) : (
+                      <FormattedMessage content={msg.content} />
+                    )}
                   </div>
                 </div>
               ))
@@ -413,15 +456,17 @@ export default function ChatbotDetailPage() {
               type="text"
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
+              onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSendMessage()}
               placeholder="Type your message..."
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               disabled={chatLoading}
             />
             <button
+              type="button"
               onClick={handleSendMessage}
               disabled={chatLoading || !inputMessage.trim()}
               className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white p-2 rounded-lg transition-colors"
+              aria-label="Send message"
             >
               <Send className="w-5 h-5" />
             </button>

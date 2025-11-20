@@ -27,9 +27,9 @@ export default function AboutPage() {
       <div className="bg-white border border-gray-200 rounded-lg p-8 mb-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">What is MECGPT?</h2>
         <p className="text-gray-700 leading-relaxed mb-4">
-          MECGPT is an advanced chatbot platform developed by MECON Limited that leverages
-          cutting-edge AI technology to create intelligent, context-aware conversational agents.
-          Built on a foundation of Retrieval-Augmented Intelligence (RAI), MECGPT combines the
+          MECGPT is an advanced RAI RAG platform developed by MECON Limited that leverages
+          Retrieval Augumentation Generation technology to create intelligent, context-aware conversational agents.
+          Built on a foundation of Responsible-Artificial Intelligence (RAI), MECGPT combines the
           power of large language models with domain-specific knowledge retrieval to deliver
           accurate, reliable, and contextually relevant responses.
         </p>
@@ -47,7 +47,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold text-gray-900">RAI Architecture</h2>
         </div>
         <p className="text-gray-700 leading-relaxed mb-6">
-          Retrieval-Augmented Intelligence (RAI) is the core technology behind MECGPT.
+          Responsible Retrieval-Augmented Generation (RRAG) is the core technology behind MECGPT.
           Unlike traditional chatbots that rely solely on pre-trained knowledge, RAI
           combines real-time information retrieval with advanced AI reasoning to provide
           more accurate and up-to-date responses.
@@ -154,7 +154,7 @@ export default function AboutPage() {
       <div className="text-center mt-12 p-8 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg text-white">
         <h2 className="text-2xl font-bold mb-3">Ready to Get Started?</h2>
         <p className="mb-6 text-blue-100">
-          Create your first MECGPT chatbot and experience the power of RAI architecture by MECON Limited
+          Create your first MECGPT bot API endpoints and experience the power of RAI + RAG architecture by MECON Limited
         </p>
         <button
           onClick={() => window.location.href = "/chatbots/create"}
