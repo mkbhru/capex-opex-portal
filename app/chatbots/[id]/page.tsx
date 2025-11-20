@@ -44,6 +44,25 @@ export default function ChatbotDetailPage() {
     }
   }, [chatbotId]);
 
+  // Poll for document processing progress
+  useEffect(() => {
+    const unprocessedDocs = documents.filter((d) => !d.processed);
+    if (unprocessedDocs.length === 0) return;
+
+    const interval = setInterval(async () => {
+      for (const doc of unprocessedDocs) {
+        try {
+          const updated = await api.getDocumentProgress(chatbotId, doc.id);
+          setDocuments((prev) => prev.map((d) => (d.id === doc.id ? updated : d)));
+        } catch (err) {
+          console.error("Failed to fetch progress:", err);
+        }
+      }
+    }, 2000); // Poll every 2 seconds
+
+    return () => clearInterval(interval);
+  }, [documents, chatbotId]);
+
   const loadChatbot = async () => {
     try {
       setLoading(true);
@@ -275,9 +294,28 @@ export default function ChatbotDetailPage() {
                           {(doc.file_size! / 1024).toFixed(1)} KB
                         </span>
                         <span>•</span>
-                        <span className={doc.processed ? "text-green-600" : "text-yellow-600"}>
-                          {doc.processed ? "Processed" : "Processing..."}
-                        </span>
+                        {doc.processed ? (
+                          <span className="text-green-600">Processed</span>
+                        ) : (
+                          <div className="flex flex-col gap-1 flex-1">
+                            <span className="text-yellow-600">
+                              Processing... {doc.processing_progress || 0}%
+                            </span>
+                            {doc.processing_status && (
+                              <span className="text-xs text-gray-400">
+                                {doc.processing_status}
+                              </span>
+                            )}
+                            {doc.total_chunks && doc.total_chunks > 0 && (
+                              <div className="w-full bg-gray-200 rounded-full h-1.5 mt-1">
+                                <div
+                                  className="bg-blue-600 h-1.5 rounded-full transition-all duration-300"
+                                  style={{ width: `${doc.processing_progress || 0}%` }}
+                                />
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">

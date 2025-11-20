@@ -69,6 +69,12 @@ export interface Document {
   processed: boolean;
   processing_error?: string;
   upload_date: string;
+
+  // Progress tracking fields
+  processing_progress?: number;
+  processing_status?: string;
+  total_chunks?: number;
+  processed_chunks?: number;
 }
 
 export interface DocumentUploadResponse {
@@ -77,6 +83,10 @@ export interface DocumentUploadResponse {
   file_size: number;
   processed: boolean;
   message: string;
+
+  // Progress tracking fields
+  processing_progress?: number;
+  processing_status?: string;
 }
 
 export interface ChatMessage {
@@ -223,6 +233,10 @@ class ApiClient {
   getDocumentViewUrl(chatbotId: number, documentId: number): string {
     const token = localStorage.getItem("access_token");
     return `${this.baseURL}/api/chatbots/${chatbotId}/documents/${documentId}/view?token=${token}`;
+  }
+
+  async getDocumentProgress(chatbotId: number, documentId: number): Promise<Document> {
+    return this.request<Document>(`/api/chatbots/${chatbotId}/documents/${documentId}/progress`);
   }
 
   // ==================== Chat Endpoints (Public - requires API key) ====================
